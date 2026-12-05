@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NodeCord — мессенджер со звонками</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div id="app" class="hidden">
+  <!-- top: user chip + voice status -->
+  <div id="topbar">
+    <div id="user-chip"></div>
+    <div id="voice-box" class="hidden"></div>
+  </div>
+
+  <div id="layout">
+    <!-- server rail -->
+    <div id="rail"></div>
+
+    <!-- channel sidebar -->
+    <aside id="sidebar">
+      <div id="server-header"></div>
+      <div id="channel-list"></div>
+    </aside>
+
+    <!-- main -->
+    <main id="main">
+      <div id="text-view" class="hidden">
+        <header id="chat-header"></header>
+        <div id="messages"></div>
+        <form id="msg-form">
+          <input id="msg-input" placeholder="Сообщение в #канал" autocomplete="off">
+        </form>
+      </div>
+      <div id="voice-view" class="hidden">
+        <div id="voice-stage"></div>
+        <div id="camera-grid"></div>
+        <div id="voice-controls"></div>
+      </div>
+      <div id="empty-main" class="hidden">
+        <div class="empty-mid" id="empty-main-content"></div>
+      </div>
+    </main>
+
+    <!-- member list -->
+    <aside id="members"></aside>
+  </div>
+
+  <!-- video popup (active call) -->
+  <div id="call-popup" class="hidden"></div>
+</div>
+
+<!-- modal dialog -->
+<div id="modal-backdrop" class="hidden">
+  <div id="modal">
+    <h3 id="modal-title"></h3>
+    <input id="modal-input" placeholder="" autocomplete="off">
+    <div id="modal-error" class="hidden"></div>
+    <div id="modal-actions">
+      <button id="modal-cancel" class="ghost-btn">Отмена</button>
+      <button id="modal-confirm" class="primary-btn">Создать</button>
+    </div>
+  </div>
+</div>
+
+<!-- auth screens -->
+<div id="auth-screen">
+  <div id="auth-card">
+    <h1>NodeCord</h1>
+    <p class="subtitle">Свой мессенджер со звонками</p>
+    <div id="auth-tabs">
+      <button data-tab="login" class="active">Вход</button>
+      <button data-tab="register">Регистрация</button>
+    </div>
+    <input id="auth-username" placeholder="Имя пользователя" autocomplete="username">
+    <input id="auth-password" type="password" placeholder="Пароль" autocomplete="current-password">
+    <div id="auth-error" class="hidden"></div>
+    <button id="auth-submit" class="primary">Продолжить</button>
+  </div>
+</div>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
